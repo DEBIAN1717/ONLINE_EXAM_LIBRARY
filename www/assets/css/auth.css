@@ -1,0 +1,338 @@
+/* ============================================================
+   AATOL – Landing & Auth Pages
+   ============================================================ */
+
+/* ---- Landing Page ----------------------------------------- */
+.landing-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #EBF4FF 0%, #F0F9FF 50%, #F0EFFF 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-nav {
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-logo {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.landing-logo .logo-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.3rem;
+}
+.landing-logo .logo-text {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.landing-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  font-family: var(--font-head);
+  color: var(--text);
+  margin-bottom: .75rem;
+  line-height: 1.15;
+}
+.landing-title span {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-sub {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 3rem;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 740px;
+}
+
+.portal-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.portal-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.portal-card.student::before { background: linear-gradient(135deg, rgba(0,112,243,.04), rgba(108,99,255,.04)); }
+.portal-card.admin::before   { background: linear-gradient(135deg, rgba(0,179,65,.04),  rgba(0,180,216,.04)); }
+.portal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+}
+.portal-card.student:hover { border-color: var(--blue);  }
+.portal-card.admin:hover   { border-color: var(--green); }
+.portal-card::before { opacity: 1; }
+
+.portal-icon-wrap {
+  width: 90px; height: 90px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+}
+.portal-card.student .portal-icon-wrap {
+  background: linear-gradient(135deg, var(--blue-light), #D6EAFF);
+  color: var(--blue);
+}
+.portal-card.admin .portal-icon-wrap {
+  background: linear-gradient(135deg, var(--green-light), #C8F5DF);
+  color: var(--green);
+}
+
+.portal-card-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-family: var(--font-head);
+  color: var(--text);
+}
+.portal-card-desc {
+  font-size: .88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.portal-card .portal-btn {
+  margin-top: .5rem;
+  padding: .65rem 1.8rem;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: .9rem;
+  letter-spacing: .02em;
+}
+.portal-card.student .portal-btn { background: var(--blue);  color: #fff; }
+.portal-card.admin   .portal-btn { background: var(--green); color: #fff; }
+
+.landing-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+  font-size: .82rem;
+}
+.landing-footer span {
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Auth Choice Page ------------------------------------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #EBF4FF 0%, #F4F7FF 100%);
+}
+.auth-page.admin-bg {
+  background: linear-gradient(135deg, #E6F9EE 0%, #F4FFF8 100%);
+}
+
+.auth-box {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  padding: 2.5rem 2.5rem;
+  width: 100%;
+  max-width: 460px;
+  animation: fadeInUp .55s ease both;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.auth-logo-wrap {
+  width: 68px; height: 68px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 1rem;
+}
+.auth-logo-wrap.student { background: var(--blue-light);  color: var(--blue); }
+.auth-logo-wrap.admin   { background: var(--green-light); color: var(--green); }
+.auth-logo-wrap.both    { background: linear-gradient(135deg, var(--blue-light), var(--purple-light)); color: var(--purple); }
+
+.auth-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-family: var(--font-head);
+  color: var(--text);
+}
+.auth-sub { font-size: .88rem; color: var(--text-muted); margin-top: .3rem; }
+
+/* Choice buttons */
+.auth-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.auth-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: 1.4rem 1rem;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  background: #FAFBFE;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  color: var(--text);
+}
+.auth-choice-btn i { font-size: 1.8rem; }
+.auth-choice-btn span { font-size: .9rem; font-weight: 700; font-family: var(--font-head); }
+.auth-choice-btn:hover { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
+
+/* Back link */
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--text-muted);
+  font-size: .85rem;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+  transition: var(--transition);
+}
+.auth-back:hover { color: var(--blue); }
+
+/* ---- Auth Form -------------------------------------------- */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 1.2rem 0;
+  color: var(--text-muted);
+  font-size: .8rem;
+}
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 1.4rem;
+  font-size: .88rem;
+  color: var(--text-muted);
+}
+.auth-switch a { font-weight: 700; color: var(--blue); }
+.auth-switch a:hover { text-decoration: underline; }
+
+/* Admin ID hint */
+.id-format-hint {
+  background: var(--blue-light);
+  border-radius: var(--radius-sm);
+  padding: .55rem .85rem;
+  font-size: .78rem;
+  color: var(--blue-dark);
+  margin-top: .4rem;
+  font-family: monospace;
+  letter-spacing: .03em;
+}
+
+/* Password eye toggle */
+.pw-input-wrap {
+  position: relative;
+}
+.pw-input-wrap .form-control { padding-right: 2.8rem; }
+.pw-toggle {
+  position: absolute;
+  right: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1rem;
+  padding: 0;
+  transition: var(--transition);
+}
+.pw-toggle:hover { color: var(--blue); }
+
+/* ---- Register multi-step indicator ----------------------- */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  margin-bottom: 1.5rem;
+}
+.step-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: var(--transition);
+}
+.step-dot.active { background: var(--blue); width: 24px; border-radius: 4px; }
+
+/* ---- Responsive ------------------------------------------- */
+@media (max-width: 520px) {
+  .portal-grid { grid-template-columns: 1fr; }
+  .auth-box    { padding: 2rem 1.5rem; }
+  .portal-card { padding: 2rem 1.5rem; }
+  .auth-choice-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 360px) {
+  .auth-choice-grid { grid-template-columns: 1fr; }
+}
